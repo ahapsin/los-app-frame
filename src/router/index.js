@@ -443,6 +443,12 @@ const routes = [
           import("../views/pages/master/customer/CustomerPage.vue"),
       },
       {
+        path: "kredit_parameter",
+        name: "kredit parameter",
+        component: () =>
+          import("../views/pages/master/kredit/KreditParameterPage.vue"),
+      },
+      {
         path: "myaccount",
         name: "myaccount",
         component: () => import("../views/pages/user/MyAccountPage.vue"),
