@@ -299,7 +299,7 @@ const handleSubmit = async () => {
           :min="0"
           :max="100"
           :step="0.1"
-          :precision="1"
+          :precision="6"
           :show-button="false"
           placeholder="Masukkan flat rate"
         >
