@@ -91,7 +91,7 @@
                     class="border p-3 rounded-xl transition-colors flex gap-2 items-center cursor-pointer"
                     :class="
                       order.tenor === item.tenor
-                        ? 'border-pr bg-pr-50'
+                        ? 'border-pr bg-pr-50 border-2'
                         : 'border-gray-200 hover:border-gray-400'
                     "
                     @click="order.tenor = item.tenor"
