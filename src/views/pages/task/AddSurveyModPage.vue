@@ -38,20 +38,6 @@
         require-mark-placement="right-hanging"
       >
         <div class="md:flex gap-2">
-          <n-form-item label="Plafond" path="plafond" class="w-full">
-            <n-input-number
-              :parse="parse"
-              :format="format"
-              v-model:value="order.plafond"
-              placeholder="plafond"
-              :loading="loading"
-              :show-button="false"
-              class="flex !w-full"
-              clearable
-              :on-update:value="handlePlafond"
-            />
-            <!-- <n-select v-model:value="order.plafond" label-field="l" filterable value-field="v" :filter="filterByValueOrLabel" :options="optPlafond"/> -->
-          </n-form-item>
           <n-form-item
             label="Jenis Angsuran"
             path="jenis_angsuran"
@@ -66,6 +52,20 @@
               :disabled="order.plafond != 0 ? false : true"
             />
           </n-form-item>
+          <n-form-item label="Plafond" path="plafond" class="w-full">
+            <n-input-number
+              :parse="parse"
+              :format="format"
+              v-model:value="order.plafond"
+              placeholder="plafond"
+              :loading="loading"
+              :show-button="false"
+              class="flex !w-full"
+              clearable
+              :on-update:value="handlePlafond"
+            />
+            <!-- <n-select v-model:value="order.plafond" label-field="l" filterable value-field="v" :filter="filterByValueOrLabel" :options="optPlafond"/> -->
+          </n-form-item>
         </div>
         <div class="md:flex gap-2">
           <n-form-item label="Tenor / Angsuran" path="tenor" class="w-full">
@@ -77,116 +77,35 @@
                 order.plafond < 1500000
               "
             />
-            <n-alert v-else-if="skemaAngsuran.length == 0" type="warning"
+
+            <n-alert v-else-if="dataProduct.length == 0" type="warning"
               >Tenor dan Angsuran tidak tersedia</n-alert
             >
             <div v-else class="w-full">
               <!-- Bulanan -->
-              <div
-                v-show="tipeAngsuran === 'bulanan'"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"
-              >
-                <n-radio-group v-model:value="order.tenor" class="contents">
+              <n-radio-group v-model:value="order.tenor" class="contents">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
                   <div
-                    v-for="item in [
-                      { value: '6', label: '6 Bulan', key: 'tenor_6' },
-                      { value: '12', label: '12 Bulan', key: 'tenor_12' },
-                      { value: '18', label: '18 Bulan', key: 'tenor_18' },
-                      { value: '24', label: '24 Bulan', key: 'tenor_24' },
-                    ]"
+                    v-for="item in dataProduct.products"
                     :key="item.value"
                     class="border p-3 rounded-xl transition-colors flex gap-2 items-center cursor-pointer"
                     :class="
-                      String(order.tenor) === item.value
+                      order.tenor === item.tenor
                         ? 'border-pr bg-pr-50'
                         : 'border-gray-200 hover:border-gray-400'
                     "
-                    @click="order.tenor = item.value"
+                    @click="order.tenor = item.tenor"
                   >
-                    <n-radio :value="item.value" />
-
+                    <n-radio :value="item.tenor" />
                     <div class="flex flex-col min-w-0">
                       <span class="text-sm">{{ item.label }}</span>
                       <span class="text-lg font-semibold">
-                        {{
-                          skemaAngsuran[item.key]?.angsuran?.toLocaleString(
-                            "id-ID",
-                          ) ?? "-"
-                        }}
+                        {{ item.angsuran?.toLocaleString(id) }}
                       </span>
                     </div>
                   </div>
-                </n-radio-group>
-              </div>
-
-              <!-- Bunga Menurun -->
-              <div
-                v-show="tipeAngsuran === 'bunga_menurun'"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"
-              >
-                <n-radio-group v-model:value="order.tenor" class="contents">
-                  <div
-                    class="border p-3 rounded-xl transition-colors flex gap-2 items-center cursor-pointer"
-                    :class="
-                      String(order.tenor) === '5'
-                        ? 'border-pr bg-pr-50'
-                        : 'border-gray-200 hover:border-gray-400'
-                    "
-                    @click="order.tenor = '5'"
-                  >
-                    <n-radio value="5" />
-
-                    <div class="flex flex-col">
-                      <span class="text-sm">5 Bulan</span>
-                      <span class="text-lg font-semibold">
-                        {{
-                          skemaAngsuran.tenor_6?.angsuran?.toLocaleString(
-                            "id-ID",
-                          ) ?? "-"
-                        }}
-                      </span>
-                    </div>
-                  </div>
-                </n-radio-group>
-              </div>
-
-              <!-- Musiman -->
-              <div
-                v-show="tipeAngsuran === 'musiman'"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"
-              >
-                <n-radio-group v-model:value="order.tenor" class="contents">
-                  <div
-                    v-for="item in [
-                      { value: '3', label: '1x 3 Bulan', key: 'tenor_6' },
-                      { value: '6', label: '1x 6 Bulan', key: 'tenor_12' },
-                      { value: '12', label: '2x 6 Bulan', key: 'tenor_18' },
-                      { value: '18', label: '3x 6 Bulan', key: 'tenor_24' },
-                    ]"
-                    :key="item.value"
-                    class="border p-3 rounded-xl transition-colors flex gap-2 items-center cursor-pointer"
-                    :class="
-                      String(order.tenor) === item.value
-                        ? 'border-pr bg-pr-50'
-                        : 'border-gray-200 hover:border-gray-400'
-                    "
-                    @click="order.tenor = item.value"
-                  >
-                    <n-radio :value="item.value" />
-
-                    <div class="flex flex-col min-w-0">
-                      <span class="text-sm">{{ item.label }}</span>
-                      <span class="text-lg font-semibold">
-                        {{
-                          skemaAngsuran[item.key]?.angsuran?.toLocaleString(
-                            "id-ID",
-                          ) ?? "-"
-                        }}
-                      </span>
-                    </div>
-                  </div>
-                </n-radio-group>
-              </div>
+                </div>
+              </n-radio-group>
             </div>
           </n-form-item>
           <n-form-item
@@ -812,6 +731,22 @@ const refAdmin = async (body) => {
     tenor24.value = response.data.tenor_24;
   }
 };
+const dataProduct = ref([]);
+const getProduct = async (body) => {
+  loading.value = true;
+  const response = await useApi({
+    method: "post",
+    api: "get_product",
+    data: body,
+    token: userToken,
+  });
+  if (!response.ok) {
+    console.log(response.error);
+  } else {
+    loading.value = false;
+    dataProduct.value = response.data;
+  }
+};
 
 const jaminanStore = useJaminanStore();
 const userToken = localStorage.getItem("token");
@@ -1059,7 +994,7 @@ const handlePlafond = (e) => {
     plafond: e,
     jenis_angsuran: order.value.jenis_angsuran,
   };
-  refAdmin(body);
+  getProduct(body);
 };
 const steps = [
   "Informasi Order",
@@ -1128,7 +1063,7 @@ const handleTipe = (e) => {
     plafond: order.value.plafond,
     jenis_angsuran: e,
   };
-  refAdmin(body);
+  getProduct(body);
 };
 const parse = (input) => {
   const nums = input.replace(/,/g, "").trim();
