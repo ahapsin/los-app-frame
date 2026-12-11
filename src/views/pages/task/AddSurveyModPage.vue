@@ -69,25 +69,25 @@
         </div>
         <div class="md:flex gap-2">
           <n-form-item label="Tenor / Angsuran" path="tenor" class="w-full">
-            <n-alert
-              type="error"
-              title="Plafond Bunga menurun minimal 1.500.000"
-              v-if="
-                order.jenis_angsuran === 'bunga_menurun' &&
-                order.plafond < 1500000
-              "
-            />
+            <div class="w-full">
+              <n-alert
+                type="error"
+                title="Plafond Bunga menurun minimal 1.500.000"
+                v-if="
+                  order.jenis_angsuran === 'bunga_menurun' &&
+                  order.plafond < 1500000
+                "
+              />
 
-            <n-alert v-else-if="dataProduct.length == 0" type="warning"
-              >Tenor dan Angsuran tidak tersedia</n-alert
-            >
-            <div v-else class="w-full">
+              <n-alert v-else-if="dataProduct.length == 0" type="warning"
+                >Tenor dan Angsuran tidak tersedia</n-alert
+              >
               <!-- Bulanan -->
               <n-radio-group v-model:value="order.tenor" class="contents">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
                   <div
                     v-for="item in dataProduct.products"
-                    :key="item.value"
+                    :key="item.tenor"
                     class="border p-3 rounded-xl transition-colors flex gap-2 items-center cursor-pointer"
                     :class="
                       order.tenor === item.tenor
@@ -698,39 +698,14 @@ import JaminanSertifikat from "./survey/JaminanSertifikat.vue";
 // import JaminanBillyet from "./survey/JaminanBillyet.vue";
 // import JaminanEmas from "./survey/JaminanEmas.vue";
 import { useJaminanStore } from "../../../stores/jaminan";
-import { useMeStore } from "../../../stores/me";
 import JaminanBillyet from "./survey/JaminanBillyet.vue";
 const { width } = useWindowSize();
 const message = useMessage();
-const me = useMeStore();
 const uuid = uuidv4();
 const current = ref(1);
 const loading = ref(false);
 const tipeAngsuran = ref("bulanan");
-const skemaAngsuran = ref([]);
-const tenor6 = ref([]);
-const tenor12 = ref([]);
-const tenor18 = ref([]);
-const tenor24 = ref([]);
-const refAdmin = async (body) => {
-  loading.value = true;
-  const response = await useApi({
-    method: "post",
-    api: "fee_survey",
-    data: body,
-    token: userToken,
-  });
-  if (!response.ok) {
-    console.log(response.error);
-  } else {
-    loading.value = false;
-    skemaAngsuran.value = response.data;
-    tenor6.value = response.data.tenor_6;
-    tenor12.value = response.data.tenor_12;
-    tenor18.value = response.data.tenor_18;
-    tenor24.value = response.data.tenor_24;
-  }
-};
+
 const dataProduct = ref([]);
 const getProduct = async (body) => {
   loading.value = true;
@@ -752,17 +727,6 @@ const jaminanStore = useJaminanStore();
 const userToken = localStorage.getItem("token");
 const formOrder = ref(null);
 const formPelanggan = ref(null);
-
-const optPlafond = Array.from(
-  { length: (7000000 - 1000000) / 100000 + 1 },
-  (_, i) => {
-    const value = 1000000 + i * 100000;
-    return {
-      v: value,
-      l: value.toLocaleString("id-ID"), // format rekening Indonesia
-    };
-  },
-);
 
 const showModal = ref(false);
 
@@ -902,16 +866,7 @@ const jenisAngsuran = [
     value: "bunga_menurun",
   },
 ];
-const jenisAngsuranMod = [
-  {
-    label: "BULANAN",
-    value: "bulanan",
-  },
-  {
-    label: "MUSIMAN",
-    value: "musiman",
-  },
-];
+
 const optKategori = ["BARU", "RO"].map((v) => ({
   label: v,
   value: v,
@@ -1158,14 +1113,6 @@ const endForm = () => {
   });
 };
 
-const filterByValueOrLabel = (pattern, option) => {
-  const search = pattern.toLowerCase();
-  return (
-    option.v.toString().includes(search) ||
-    option.l.toLowerCase().includes(search)
-  );
-};
-
 const handleSave = async (type) => {
   if (type === "send") {
     dynamicForm.flag = true;
@@ -1224,7 +1171,7 @@ const rulesOrder = {
   tenor: {
     trigger: "blur",
     required: true,
-    message: "tenor / angsuran harus dipilih",
+    message: "tenor angsuran harus dipilih",
   },
   tujuan_kredit: {
     trigger: "blur",
