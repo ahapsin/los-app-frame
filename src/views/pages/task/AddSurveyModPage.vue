@@ -70,16 +70,7 @@
         <div class="md:flex gap-2">
           <n-form-item label="Tenor / Angsuran" path="tenor" class="w-full">
             <div class="w-full">
-              <n-alert
-                type="error"
-                title="Plafond Bunga menurun minimal 1.500.000"
-                v-if="
-                  order.jenis_angsuran === 'bunga_menurun' &&
-                  order.plafond < 1500000
-                "
-              />
-
-              <n-alert v-else-if="dataProduct.length == 0" type="warning"
+              <n-alert if="dataProduct.length == 0" type="warning"
                 >Tenor dan Angsuran tidak tersedia</n-alert
               >
               <!-- Bulanan -->
