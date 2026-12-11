@@ -70,7 +70,7 @@
         <div class="md:flex gap-2">
           <n-form-item label="Tenor / Angsuran" path="tenor" class="w-full">
             <div class="w-full">
-              <n-alert if="dataProduct.length == 0" type="warning"
+              <n-alert v-if="dataProduct.products?.length === 0" type="warning"
                 >Tenor dan Angsuran tidak tersedia</n-alert
               >
               <!-- Bulanan -->
