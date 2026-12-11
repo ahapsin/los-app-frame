@@ -48,6 +48,7 @@ const isEdit = computed(() => !!props.data?.Id);
 const optionsKategori = [
   { label: "Bulanan", value: "BULANAN" },
   { label: "Musiman", value: "MUSIMAN" },
+  { label: "Bunga Menurun", value: "BUNGA_MENURUN" },
 ];
 
 const optionFee = [
@@ -59,6 +60,7 @@ const optionFee = [
   { label: "MS 01", value: "MS_01" },
   { label: "MS 02", value: "MS_02" },
   { label: "MS 03", value: "MS_03" },
+  { label: "Admin Proses", value: "ADMIN_PROSES" },
   { label: "Input Admin System", value: "INPUT_ADMIN_SYSTEM" },
 ];
 
@@ -299,7 +301,7 @@ const handleSubmit = async () => {
           :min="0"
           :max="100"
           :step="0.1"
-          :precision="6"
+          :precision="9"
           :show-button="false"
           placeholder="Masukkan flat rate"
         >
