@@ -138,7 +138,10 @@
             >
           </div>
 
-          <div class="flex flex-col p-1 justify-between">
+          <div
+            class="flex flex-col p-1 justify-between"
+            v-if="bodyModal.payment_type !== 'angsuran'"
+          >
             <label class="w-36 mb-2">Detail Pembayaran</label>
             <n-table :single-line="false">
               <thead>
@@ -214,6 +217,11 @@
             </n-table>
           </div>
 
+          <div v-show="bodyModal.method == 'transfer'">
+            <n-divider>bukti transfer</n-divider>
+            <n-image :src="bodyModal.attachment" class="max-w-36 w-20 h-20" />
+          </div>
+
           <div class="mt-4">
             <n-popconfirm
               :show-icon="false"
@@ -233,10 +241,6 @@
             </n-popconfirm>
           </div>
         </div>
-      </div>
-      <div v-show="bodyModal.payment_method == 'transfer'">
-        <n-divider>bukti transfer</n-divider>
-        <n-image :src="bodyModal.attachment" class="max-w-36 w-20 h-20" />
       </div>
     </n-card>
   </n-modal>
