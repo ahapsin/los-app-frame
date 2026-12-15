@@ -1,48 +1,40 @@
 <template>
-  <n-card :class="`shadow-lg`">
-    <n-tabs
-      @update:value="handleUpdateValue"
-      class="card-tabs"
-      default-value="jaminan"
-      size="medium"
-      animated
-      pane-wrapper-style="margin: 0 -4px"
-      type="card"
-      pane-style="padding-left: 4px; padding-right: 4px; box-sizing: border-box;"
-    >
-      <n-tab-pane name="Approve Order" tab="Order">
-        <template #tab> Order </template>
-        <ApprovalHOPage />
-      </n-tab-pane>
-      <n-tab-pane name="Transfer" tab="Transfer">
-        <PendingTransferPage />
-      </n-tab-pane>
-      <n-tab-pane name="Order" tab="Order">
-        <template #tab>
-          <n-space>
-            Batal Order
-            <n-badge :value="dataCancelOrder.length" />
-          </n-space>
-        </template>
-        <CancelOrderPage
-          :data="dataCancelOrder"
-          @conf="handleConfCancelOrder"
-        />
-      </n-tab-pane>
-      <n-tab-pane name="Pembayaran" tab="Pembayaran">
-        <template #tab>
-          <n-space>
-            Batal Bayar
-            <n-badge :value="dataCancelPayment.length" />
-          </n-space>
-        </template>
-        <CancelPaymentPage :data="dataCancelPayment" />
-      </n-tab-pane>
-      <n-tab-pane name="ubah_jaminan" tab="Perubahan Jaminan">
-        <PerubahanJaminan :data="dataPerubahanJaminan" />
-      </n-tab-pane>
-    </n-tabs>
-  </n-card>
+  <n-tabs
+    @update:value="handleUpdateValue"
+    default-value="Transfer"
+    size="medium"
+    animated
+    type="line"
+  >
+    <n-tab-pane name="Approve Order" tab="Order">
+      <template #tab> Order </template>
+      <ApprovalHOPage />
+    </n-tab-pane>
+    <n-tab-pane name="Transfer" tab="Transfer">
+      <PendingTransferPage />
+    </n-tab-pane>
+    <n-tab-pane name="Order" tab="Order">
+      <template #tab>
+        <n-space>
+          Batal Order
+          <n-badge :value="dataCancelOrder.length" />
+        </n-space>
+      </template>
+      <CancelOrderPage :data="dataCancelOrder" @conf="handleConfCancelOrder" />
+    </n-tab-pane>
+    <n-tab-pane name="Pembayaran" tab="Pembayaran">
+      <template #tab>
+        <n-space>
+          Batal Bayar
+          <n-badge :value="dataCancelPayment.length" />
+        </n-space>
+      </template>
+      <CancelPaymentPage :data="dataCancelPayment" />
+    </n-tab-pane>
+    <n-tab-pane name="ubah_jaminan" tab="Perubahan Jaminan">
+      <PerubahanJaminan :data="dataPerubahanJaminan" />
+    </n-tab-pane>
+  </n-tabs>
 </template>
 <script setup>
 import { useApi } from "../../../../helpers/axios";

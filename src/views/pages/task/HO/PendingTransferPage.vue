@@ -28,7 +28,6 @@
         :row-key="(row) => row.loan_number"
         :columns="columns"
         :data="dataPayment"
-        class="pb-2"
         :pagination="pagination"
         :loading="loadDataPayment"
       />
@@ -138,25 +137,7 @@
               ></span
             >
           </div>
-          <!-- <div class="flex border-b p-1 justify-between">
-            <label class="w-36">Untuk Pembayaran</label>
-            <n-space>
-              <n-tag
-                size="small"
-                v-for="pembayaran in bodyModal.pembayaran"
-                :bordered="false"
-                :key="pembayaran"
-                >{{ pembayaran.title }}
-                {{ parseInt(pembayaran.bayar_angsuran).toLocaleString("US") }}
-                <span v-show="pembayaran.bayar_denda > 0"
-                  >,denda
-                  {{
-                    parseInt(pembayaran.bayar_denda).toLocaleString("US")
-                  }}</span
-                >
-              </n-tag>
-            </n-space>
-          </div> -->
+
           <div class="flex flex-col p-1 justify-between">
             <label class="w-36 mb-2">Detail Pembayaran</label>
             <n-table :single-line="false">
@@ -311,6 +292,7 @@ const createColumns = () => {
       title: "cabang",
       sorter: "default",
       key: "cabang",
+      width: 100,
     },
     {
       title: "no kontrak",
