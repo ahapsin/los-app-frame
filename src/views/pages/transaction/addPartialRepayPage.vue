@@ -480,10 +480,14 @@
             <div class="px-3">
               <table width="100%" class="border border-black">
                 <tr>
-                  <th class="border border-black">Ke</th>
-                  <th class="border border-black">Angsuran</th>
-                  <th class="border border-black">Denda</th>
-                  <th class="border border-black">Jumlah</th>
+                  <th class="border border-black" rowspan="2">ANGS. KE</th>
+                  <th class="border border-black" colspan="3">PEMBAYARAN</th>
+                  <th class="border border-black" rowspan="2">DISKON</th>
+                </tr>
+                <tr>
+                  <th class="border border-black">POKOK</th>
+                  <th class="border border-black">BUNGA</th>
+                  <th class="border border-black">DENDA</th>
                 </tr>
 
                 <tr
@@ -494,7 +498,10 @@
                     {{ angs.angsuran_ke }}
                   </td>
                   <td class="border pe-2 border-black">
-                    {{ parseInt(angs.bayar_angsuran).toLocaleString("US") }}
+                    {{ parseInt(angs.bayar_pokok).toLocaleString("US") }}
+                  </td>
+                  <td class="border pe-2 border-black">
+                    {{ parseInt(angs.bayar_bunga).toLocaleString("US") }}
                   </td>
                   <td class="border pe-2 border-black">
                     {{ parseInt(angs.bayar_denda).toLocaleString("US") }}
@@ -502,15 +509,16 @@
                   <td align="right" class="border pe-2 border-black">
                     {{
                       parseInt(
-                        parseInt(angs.bayar_angsuran) +
-                          parseInt(angs.bayar_denda),
+                        parseInt(angs.diskon_pokok) +
+                          parseInt(angs.diskon_bunga) +
+                          parseInt(angs.diskon_denda),
                       ).toLocaleString("US")
                     }}
                   </td>
                 </tr>
                 <tr>
                   <td><strong>Total</strong></td>
-                  <td colspan="3" align="right" class="pe-2">
+                  <td colspan="4" align="right" class="pe-2">
                     <strong>{{
                       responseProsesPayment.res.total_bayar.toLocaleString("US")
                     }}</strong>
