@@ -567,6 +567,12 @@ const routes = [
           import("../views/pages/laporan/ticket/TicketLayout.vue"),
       },
       {
+        path: "promo_fee",
+        name: "promo fee",
+        component: () =>
+          import("../views/pages/laporan/promo_fee/PromoFeeLayout.vue"),
+      },
+      {
         path: "ticket/:ticketid",
         name: "ticket_detail",
         meta: { breadcrumb: "Ticket" },

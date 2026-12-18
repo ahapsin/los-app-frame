@@ -245,6 +245,14 @@ const handleSubmit = async () => {
             :format="formatNumber"
             :parse="parseNumber"
           />
+          <template #feedback>
+            <n-text class="text-orange-500">
+              Label Angsuran
+              <strong>
+                {{ form.Tenor / form.Periode }} X {{ form.Periode }} Bulan
+              </strong>
+            </n-text>
+          </template>
         </n-form-item>
       </div>
 

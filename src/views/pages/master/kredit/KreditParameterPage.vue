@@ -6,24 +6,14 @@
       size="small"
       :segmented="true"
     >
-      <template #header-extra>
-        <n-space class="!gap-1">
-          <div class="me-1">
-            <n-space>
-              <n-button type="primary" @click="handleAdd">Tambah</n-button>
-            </n-space>
-          </div>
-        </n-space>
-      </template>
       <n-space vertical :size="12" class="pt-4">
-        <n-data-table
-          :pagination="{ pageSize: 5 }"
-          :loading="loadingPage"
-          size="small"
-          striped
-          :columns="columns"
-          :data="data"
-        />
+        <SearchTable :columns="columns" :data="data">
+          <template #action-btn>
+            <n-button type="primary" @click="handleAdd">
+              Tambah Parameter
+            </n-button>
+          </template>
+        </SearchTable>
       </n-space>
     </n-card>
   </n-space>
@@ -45,6 +35,7 @@
 <script setup>
 import { NButton, useMessage } from "naive-ui";
 import { h, onMounted, ref } from "vue";
+import SearchTable from "../../../../components/molecules/SearchTable.vue";
 import { useApi } from "../../../../helpers/axios";
 import FormKreditParameter from "./FormKreditParameter.vue";
 

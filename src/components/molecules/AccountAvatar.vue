@@ -1,16 +1,24 @@
 <template>
   <div class="flex items-center gap-4 p-1 cursor-pointer rounded-full">
     <div class="flex gap-2">
-      <n-button type="warning" dashed size="small"  @click="handleDev" v-if="appMode === 'debug'">
+      <n-button
+        type="warning"
+        dashed
+        size="small"
+        @click="handleDev"
+        v-if="appMode === 'debug'"
+      >
         <template #icon>
-          <v-icon name="bi-plugin"/>
+          <v-icon name="bi-plugin" />
         </template>
-        DEV PLAY</n-button>
+        DEV PLAY</n-button
+      >
       <n-button type="error" size="small" secondary @click="handleBantuan">
         <template #icon>
           <v-icon name="bi-headset" />
         </template>
-        Bantuan</n-button>
+        Bantuan</n-button
+      >
       <n-badge :value="tasks.length">
         <n-button type="primary" quaternary circle @click="showAllNotif">
           <template #icon>
@@ -22,48 +30,80 @@
     <!-- <n-skeleton text :repeat="2" /> <n-skeleton text style="width: 60%" v-show="false"/> -->
     <!-- <div v-for="task in tasks" :key="task" @click="tasks = []">
           <div>
-            
+
           </div>
           <div><b>{{ task.type }}</b></div>
           <div>{{ task.descr }}</div>
           <div class="text-[10px] text-slate-500">{{ task.created_at }}</div>
         </div> -->
     <n-drawer v-model:show="drawDetail" width="350">
-
       <n-drawer-content>
         <div class="flex justify-between p-2">
-          <div class="text-lg font-bold">Notifikasi <n-tag type="error" round>{{ tasks.length }}</n-tag></div>
+          <div class="text-lg font-bold">
+            Notifikasi <n-tag type="error" round>{{ tasks.length }}</n-tag>
+          </div>
           <!-- <div>
             <n-button size="small" secondary type="info" @click="router.push({ path: '/notif-center' })">
               lihat semua
             </n-button>
           </div> -->
         </div>
-        <div v-for="task in _.orderBy(tasks, ['created_at'], ['desc'])" :key="task"
-          class="hover:bg-pr-50 rounded-lg p-2 cursor-pointer" @click="handleDetail(task)">
+        <div
+          v-for="task in _.orderBy(tasks, ['created_at'], ['desc'])"
+          :key="task"
+          class="hover:bg-pr-50 rounded-lg p-2 cursor-pointer"
+          @click="handleDetail(task)"
+        >
           <div class="flex gap-2">
-            <div secondary v-if="task.type === 'payment'" class="flex text-xl p-1">
+            <div
+              secondary
+              v-if="task.type === 'payment'"
+              class="flex text-xl p-1"
+            >
               🤑
             </div>
-            <div secondary v-if="task.type === 'request_payment'" class="flex text-xl p-1">
+            <div
+              secondary
+              v-if="task.type === 'request_payment'"
+              class="flex text-xl p-1"
+            >
               🤑
             </div>
-            <div secondary v-if="task.type === 'repayment'" class="flex text-xl p-1">
+            <div
+              secondary
+              v-if="task.type === 'repayment'"
+              class="flex text-xl p-1"
+            >
               🤑
             </div>
-            <div secondary v-if="task.type === 'repayment_cancel'" class="flex text-xl p-1">
+            <div
+              secondary
+              v-if="task.type === 'repayment_cancel'"
+              class="flex text-xl p-1"
+            >
               🤑
             </div>
-            <div circle type="error" secondary v-if="task.type === 'payment_cancel'" class="flex text-xl p-1">
+            <div
+              circle
+              type="error"
+              secondary
+              v-if="task.type === 'payment_cancel'"
+              class="flex text-xl p-1"
+            >
               😤
             </div>
             <div>
-              <div class="text-[10px] text-slate-500"><n-tag :type="task.type == 'payment' ? 'success' : 'error'"
-                  size="small">{{
-                    task.branch_name }}</n-tag> •
-                {{
-                  task.created_at }}</div>
-              <div><b>{{ task.title }}</b></div>
+              <div class="text-[10px] text-slate-500">
+                <n-tag
+                  :type="task.type == 'payment' ? 'success' : 'error'"
+                  size="small"
+                  >{{ task.branch_name }}</n-tag
+                >
+                • {{ task.created_at }}
+              </div>
+              <div>
+                <b>{{ task.title }}</b>
+              </div>
               <div>{{ task.descr }}</div>
             </div>
           </div>
@@ -73,22 +113,41 @@
     <n-dropdown trigger="hover" :options="options">
       <div class="flex items-center gap-2">
         <span class="flex-col items-end hidden md:flex">
-          <n-text type="primary" class="text-primary uppercase"><strong>{{ dataUser?.nama }}</strong></n-text>
-          <small class="text-primary hidden md:flex uppercase"> POS :{{ dataUser?.cabang_nama }}</small>
+          <n-text type="primary" class="text-primary uppercase"
+            ><strong>{{ dataUser?.nama }}</strong></n-text
+          >
+          <small class="text-primary hidden md:flex uppercase">
+            POS :{{ dataUser?.cabang_nama }}</small
+          >
         </span>
-        <n-avatar round size="small" class="aspect-square" :src="dataUser
-          ? dataUser.PHOTO_URL
-          : 'https://icones.pro/wp-content/uploads/2021/02/icone-utilisateur-vert.png'
-          ">
+        <n-avatar
+          round
+          size="small"
+          class="aspect-square"
+          :src="
+            dataUser
+              ? dataUser.PHOTO_URL
+              : 'https://icones.pro/wp-content/uploads/2021/02/icone-utilisateur-vert.png'
+          "
+        >
           {{ dataUser?.nama.at(0) }}
         </n-avatar>
       </div>
     </n-dropdown>
   </div>
 
-  <n-modal class="w-fit" title="Upload Berkas Pencairan" v-model:show="modalNotif">
-    <kwitansi-pembayaran :id="bodyModal.type_id" :type="bodyModal.type" :route="bodyModal.route" @save="handleModal"
-      :label="bodyModal.title" />
+  <n-modal
+    class="w-fit"
+    title="Upload Berkas Pencairan"
+    v-model:show="modalNotif"
+  >
+    <kwitansi-pembayaran
+      :id="bodyModal.type_id"
+      :type="bodyModal.type"
+      :route="bodyModal.route"
+      @save="handleModal"
+      :label="bodyModal.title"
+    />
   </n-modal>
 </template>
 <script setup>
@@ -97,6 +156,7 @@ import {
   AccountCircleOutlined as Account,
   LockOutlined as Locked,
   LogOutOutlined as SignOut,
+  SettingsSharp as settingIcon,
 } from "@vicons/material";
 import _ from "lodash";
 import { NIcon, useMessage } from "naive-ui";
@@ -114,11 +174,11 @@ const me = useMeStore();
 const dataUser = ref();
 
 const handleBantuan = () => {
-  router.push({ name: "tiket bantuan" })
-}
+  router.push({ name: "tiket bantuan" });
+};
 const handleDev = () => {
-  router.push({ name: "Dev Playground" })
-}
+  router.push({ name: "Dev Playground" });
+};
 const options = [
   {
     label: `Akun`,
@@ -149,6 +209,20 @@ const options = [
     },
   },
   {
+    label: "Pengaturan",
+    icon() {
+      return h(NIcon, null, {
+        default: () => h(settingIcon),
+      });
+    },
+    key: 3,
+    props: {
+      onClick: () => {
+        handleSetting();
+      },
+    },
+  },
+  {
     type: "divider",
     key: "d1",
   },
@@ -159,7 +233,7 @@ const options = [
         default: () => h(SignOut),
       });
     },
-    key: 3,
+    key: 4,
     props: {
       onClick: () => {
         LogOut();
@@ -174,13 +248,16 @@ const coll = useCollateralStore();
 const modalNotif = ref(false);
 
 const approvalCenter = () => {
-  router.push({ name: "approval-center" })
-}
+  router.push({ name: "approval-center" });
+};
 const handleAccount = () => {
   router.push({ name: "myaccount" });
 };
 const handleChangePassword = () => {
   router.push({ name: "changepassword" });
+};
+const handleSetting = () => {
+  router.push({ name: "settings" });
 };
 
 const GetMe = async () => {
@@ -191,7 +268,7 @@ const GetMe = async () => {
     token: userToken,
   });
   if (!response.ok) {
-    message.info('SESI BERAKHIR');
+    message.info("SESI BERAKHIR");
   } else {
     dataUser.value = response.data.response;
     me.storeMe(response.data.response);
@@ -208,7 +285,7 @@ const handleTask = async () => {
     token: userToken,
   });
   if (!response.ok) {
-    message.info('SESI BERAKHIR');
+    message.info("SESI BERAKHIR");
   } else {
     tasks.value = response.data;
   }
@@ -216,7 +293,7 @@ const handleTask = async () => {
 const bodyModal = ref();
 const handleModal = (e) => {
   modalNotif.value = e;
-}
+};
 
 const getDetailNotif = async (e) => {
   let userToken = localStorage.getItem("token");
@@ -226,7 +303,7 @@ const getDetailNotif = async (e) => {
     token: userToken,
   });
   if (!response.ok) {
-    message.info('SESI BERAKHIR');
+    message.info("SESI BERAKHIR");
   } else {
     bodyModal.value = response.data;
   }
@@ -243,7 +320,7 @@ const handleApprove = async (e) => {
     method: "POST",
     api: `payment_approval`,
     data: bodyPost,
-    token: localStorage.getItem('token'),
+    token: localStorage.getItem("token"),
   });
   if (!response.ok) {
     loadingConf.value = true;
@@ -261,13 +338,13 @@ const drawDetail = ref(false);
 
 const showAllNotif = () => {
   drawDetail.value = true;
-}
+};
 
 const handleDetail = async (e) => {
   // await getDetailNotif(e.type_id);
   bodyModal.value = e;
   modalNotif.value = true;
-}
+};
 // const getDataColl = async () => {
 //   let userToken = localStorage.getItem("token");
 //
@@ -291,7 +368,7 @@ const GetPayment = async () => {
     token: userToken,
   });
   if (!response.ok) {
-    message.info('SESI BERAKHIR');
+    message.info("SESI BERAKHIR");
   } else {
     dataUser.value = response.data.response;
     me.storeMe(response.data.response);
@@ -299,10 +376,7 @@ const GetPayment = async () => {
   }
 };
 
-
-
 const LogOut = async () => {
-
   localStorage.removeItem("token");
   message.success("logout berhasil");
   router.go();
