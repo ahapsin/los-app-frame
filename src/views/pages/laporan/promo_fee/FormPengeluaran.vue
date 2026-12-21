@@ -80,10 +80,10 @@ const handleSubmit = () => {
     if (!errors) {
       emit("submit", {
         time: new Date().toISOString(),
-        descr: form.descr,
+        Descr: form.descr,
         person: "",
-        type: "out",
-        value: form.value,
+        Type: "out",
+        Value: form.value,
       });
     }
   });

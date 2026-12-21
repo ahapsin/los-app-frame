@@ -27,26 +27,12 @@
         </n-button>
       </n-badge>
     </div>
-    <!-- <n-skeleton text :repeat="2" /> <n-skeleton text style="width: 60%" v-show="false"/> -->
-    <!-- <div v-for="task in tasks" :key="task" @click="tasks = []">
-          <div>
-
-          </div>
-          <div><b>{{ task.type }}</b></div>
-          <div>{{ task.descr }}</div>
-          <div class="text-[10px] text-slate-500">{{ task.created_at }}</div>
-        </div> -->
     <n-drawer v-model:show="drawDetail" width="350">
       <n-drawer-content>
         <div class="flex justify-between p-2">
           <div class="text-lg font-bold">
             Notifikasi <n-tag type="error" round>{{ tasks.length }}</n-tag>
           </div>
-          <!-- <div>
-            <n-button size="small" secondary type="info" @click="router.push({ path: '/notif-center' })">
-              lihat semua
-            </n-button>
-          </div> -->
         </div>
         <div
           v-for="task in _.orderBy(tasks, ['created_at'], ['desc'])"

@@ -459,6 +459,11 @@ const routes = [
         component: () => import("../views/pages/user/PasswordSection.vue"),
       },
       {
+        path: "settings",
+        name: "settings",
+        component: () => import("../views/pages/user/SettingsSection.vue"),
+      },
+      {
         path: "menu",
         name: "menu",
         component: () => import("../views/pages/master/menus/MenuPage.vue"),

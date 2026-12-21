@@ -88,10 +88,10 @@ const handleSubmit = () => {
     if (!errors) {
       emit("submit", {
         time: new Date().toISOString(),
-        descr: form.descr,
+        Descr: `(PENYESUAIAN) ${form.descr}`,
         person: "",
-        type: "out",
-        value: form.value,
+        Type: form.type,
+        Value: form.value,
       });
     }
   });

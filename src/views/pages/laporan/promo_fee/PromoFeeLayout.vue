@@ -4,7 +4,9 @@
       <div class="flex w-full justify-between items-center">
         <div class="flex flex-col w-full">
           <n-text>Total Saldo</n-text>
-          <n-text class="text-3xl font-bold font-mono">Rp. 2.125.000</n-text>
+          <n-text class="text-3xl font-bold font-mono"
+            >Rp. {{ balance?.Balance?.toLocaleString("US") }}</n-text
+          >
         </div>
         <div class="mt-4 flex w-full justify-end gap-2">
           <n-button size="large" secondary @click="addPenyesuaian">
@@ -28,45 +30,43 @@
           ><u>Lihat Semua</u></n-button
         >
       </template>
-      <n-list bordered>
-        <n-list-item v-for="(item, index) in data" :key="index">
-          <div class="flex items-center justify-between gap-3 w-full">
-            <div class="flex items-start gap-3 min-w-0">
+      <n-empty description="Belum Ada Data" v-if="storeFee.list?.length === 0">
+      </n-empty>
+      <n-list bordered v-else>
+        <n-list-item v-for="(item, index) in storeFee.list" :key="index">
+          <ListItem>
+            <template #icon>
               <div
                 class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                 :class="
-                  item.type === 'in'
+                  item.Type === 'IN'
                     ? 'bg-green-50 text-green-600'
                     : 'bg-red-50 text-red-600'
                 "
               >
                 <v-icon
                   :name="
-                    item.type === 'in'
+                    item.Type === 'IN'
                       ? 'bi-arrow-down-left'
                       : 'bi-arrow-up-right'
                   "
                 />
               </div>
-
-              <div class="min-w-0">
-                <div class="font-semibold text-sm">
-                  {{ item.descr }}
-                </div>
-                <div class="text-xs text-gray-400 mt-1">
-                  {{ item.person }} · {{ item.time }}
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="font-semibold text-sm whitespace-nowrap"
-              :class="item.type === 'in' ? 'text-green-600' : 'text-red-600'"
+            </template>
+            <template #title> {{ item.Descr }}</template>
+            <template #description>
+              {{ item.CreatedBy }} · {{ item.CreatedAt }}</template
             >
-              {{ item.type === "in" ? "+" : "-" }}
-              {{ formatNumber(item.value) }}
-            </div>
-          </div>
+            <template #action>
+              <div
+                class="font-semibold text-sm whitespace-nowrap"
+                :class="item.Type === 'IN' ? 'text-green-600' : 'text-red-600'"
+              >
+                {{ item.Type === "IN" ? "+" : "-" }}
+                {{ formatNumber(item.Value) }}
+              </div>
+            </template>
+          </ListItem>
         </n-list-item>
       </n-list>
     </n-card>
@@ -77,7 +77,10 @@
     title="Tambah Pengeluaran"
     style="width: 60vw"
   >
-    <FormPengeluaran />
+    <FormPengeluaran
+      @submit="handleSubmitPengeluaran"
+      @cancel="handleCancelPengeluaran"
+    />
   </n-modal>
   <n-modal
     v-model:show="modalPenyesuaian"
@@ -85,7 +88,10 @@
     title="Penyesuaian"
     style="width: 60vw"
   >
-    <FormPenyesuaian />
+    <FormPenyesuaian
+      @submit="handleSubmitPengeluaran"
+      @cancel="handleCancelPengeluaran"
+    />
   </n-modal>
   <n-modal
     v-model:show="modalTransaksi"
@@ -94,7 +100,7 @@
     style="width: 60vw"
   >
     <SearchTable
-      :data="data"
+      :data="storeFee.list"
       :columns="columns"
       :exportExcel="true"
       exportFilename="data_transaksi_saldo"
@@ -103,9 +109,13 @@
 </template>
 <script setup>
 import { NTag } from "naive-ui";
+import { onMounted } from "vue";
 import SearchTable from "../../../../components/molecules/SearchTable.vue";
+import { useFeeStore } from "../../../../stores/FeeStore.js";
 import FormPengeluaran from "./FormPengeluaran.vue";
 import FormPenyesuaian from "./FormPenyesuaian.vue";
+
+const storeFee = useFeeStore();
 
 const modalPengeluaran = ref(false);
 const modalPenyesuaian = ref(false);
@@ -117,119 +127,48 @@ const formatNumber = (value) =>
     currency: "IDR",
     maximumFractionDigits: 0,
   }).format(value);
-const data = [
-  {
-    time: "2026-12-17 08:10:00",
-    descr: "Promo Fee - LN001 - Budi Santoso",
-    person: "Budi Santoso",
-    type: "in",
-    value: 500000,
-  },
-  {
-    time: "2026-12-17 08:25:00",
-    descr: "Biaya Operasional Kantor",
-    person: "Andi Saputra",
-    type: "out",
-    value: 150000,
-  },
-  {
-    time: "2026-12-17 08:40:00",
-    descr: "Promo Fee - LN003 - Siti Aminah",
-    person: "Siti Aminah",
-    type: "in",
-    value: 750000,
-  },
-  {
-    time: "2026-12-17 09:00:00",
-    descr: "Biaya Transportasi",
-    person: "Rudi Hartono",
-    type: "out",
-    value: 250000,
-  },
-  {
-    time: "2026-12-17 09:15:00",
-    descr: "Promo Fee - LN005 - Dedi Kurniawan",
-    person: "Dedi Kurniawan",
-    type: "in",
-    value: 1000000,
-  },
-  {
-    time: "2026-12-17 09:30:00",
-    descr: "Biaya Konsumsi Rapat",
-    person: "Dewi Lestari",
-    type: "out",
-    value: 350000,
-  },
-  {
-    time: "2026-12-17 10:00:00",
-    descr: "Promo Fee - LN007 - Agus Setiawan",
-    person: "Agus Setiawan",
-    type: "in",
-    value: 400000,
-  },
-  {
-    time: "2026-12-17 10:20:00",
-    descr: "Biaya Perlengkapan Kantor",
-    person: "Rina Marlina",
-    type: "out",
-    value: 200000,
-  },
-  {
-    time: "2026-12-17 10:45:00",
-    descr: "Promo Fee - LN009 - Joko Susilo",
-    person: "Joko Susilo",
-    type: "in",
-    value: 600000,
-  },
-  {
-    time: "2026-12-17 11:00:00",
-    descr: "Biaya Pemeliharaan",
-    person: "Fitri Handayani",
-    type: "out",
-    value: 175000,
-  },
-];
 
 const columns = [
   {
     title: "Waktu",
-    key: "time",
+    key: "CreatedAt",
     width: 170,
+    sorter: "default",
   },
   {
     title: "Keterangan",
-    key: "descr",
+    key: "Descr",
     minWidth: 200,
   },
   {
     title: "Nama",
-    key: "person",
+    key: "CreatedBy",
     width: 160,
   },
   {
     title: "Jenis",
-    key: "type",
+    key: "Type",
     width: 100,
     render(row) {
       return h(
         NTag,
         {
-          type: row.type === "in" ? "success" : "error",
+          type: row.Type === "IN" ? "success" : "error",
           bordered: false,
         },
         {
-          default: () => (row.type === "in" ? "Masuk" : "Keluar"),
+          default: () => (row.Type === "IN" ? "Masuk" : "Keluar"),
         },
       );
     },
   },
   {
     title: "Nominal",
-    key: "value",
+    key: "Value",
     width: 160,
     align: "right",
     render(row) {
-      return `Rp ${Number(row.value).toLocaleString("id-ID")}`;
+      return `${Number(row.Value).toLocaleString("US")}`;
     },
   },
 ];
@@ -237,6 +176,19 @@ const columns = [
 const addPengeluaran = () => {
   modalPengeluaran.value = true;
 };
+
+const handleSubmitPengeluaran = async (e) => {
+  await storeFee.create(e);
+  await storeFee.getAll();
+  modalPengeluaran.value = false;
+  modalPenyesuaian.value = false;
+};
+
+const handleCancelPengeluaran = () => {
+  modalPengeluaran.value = false;
+  modalPenyesuaian.value = false;
+};
+
 const addPenyesuaian = () => {
   modalPenyesuaian.value = true;
 };
@@ -244,4 +196,12 @@ const addPenyesuaian = () => {
 const handleAllTransaction = () => {
   modalTransaksi.value = true;
 };
+
+const balance = computed(() => {
+  return storeFee.saldo;
+});
+
+onMounted(() => {
+  storeFee.getAll();
+});
 </script>
