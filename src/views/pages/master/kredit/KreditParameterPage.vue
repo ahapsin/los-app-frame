@@ -6,11 +6,17 @@
       size="small"
       :segmented="true"
     >
-      <!-- <template #header-extra>
+      <template #header-extra>
         <n-button @click="handleImport" type="info">Import data</n-button>
-      </template> -->
+      </template>
       <n-space vertical :size="12">
-        <SearchTable :columns="columns" :data="data">
+        <SearchTable
+          :columns="columns"
+          :data="flatten(data)"
+          :export-excel="true"
+          :export-full-data="true"
+          export-filename="Data Kredit Paramter.csv"
+        >
           <template #action-btn>
             <n-button type="primary" @click="handleAdd">
               Tambah Parameter
@@ -123,7 +129,7 @@ const getData = async () => {
 };
 const handleDetail = (row) => {
   modalDetail.value = true;
-  pickedData.value = row;
+  pickedData.value = data.value.find((item) => item.Id === row.Id);
 };
 const handleAdd = () => {
   modalAdd.value = true;
