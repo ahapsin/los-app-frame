@@ -7,7 +7,7 @@
       :segmented="true"
     >
       <template #header-extra>
-        <n-button @click="handleImport">import data</n-button>
+        <n-button @click="handleImport" type="info">Import data</n-button>
       </template>
       <n-space vertical :size="12">
         <SearchTable
