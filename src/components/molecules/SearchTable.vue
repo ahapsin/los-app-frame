@@ -113,6 +113,11 @@ const props = defineProps({
     default: false,
   },
 
+  exportFullData: {
+    type: Boolean,
+    default: false,
+  },
+
   // Nama file Excel
   exportFilename: {
     type: String,
@@ -257,12 +262,14 @@ const exportToExcel = () => {
     return result;
   });
 
-  const worksheet = XLSX.utils.json_to_sheet(data);
+  const worksheet = XLSX.utils.json_to_sheet(
+    props.exportFullData ? props.data : data,
+  );
 
   const workbook = XLSX.utils.book_new();
 
   XLSX.utils.book_append_sheet(workbook, worksheet, "Data");
 
-  XLSX.writeFile(workbook, `${props.exportFilename}.xlsx`);
+  XLSX.writeFile(workbook, `${props.exportFilename}`);
 };
 </script>

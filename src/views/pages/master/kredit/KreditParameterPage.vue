@@ -6,8 +6,17 @@
       size="small"
       :segmented="true"
     >
-      <n-space vertical :size="12" class="pt-4">
-        <SearchTable :columns="columns" :data="data">
+      <template #header-extra>
+        <n-button @click="handleImport">import data</n-button>
+      </template>
+      <n-space vertical :size="12">
+        <SearchTable
+          :columns="columns"
+          :data="flatten(data)"
+          :export-excel="true"
+          :export-full-data="true"
+          export-filename="Data Kredit Paramter.csv"
+        >
           <template #action-btn>
             <n-button type="primary" @click="handleAdd">
               Tambah Parameter
@@ -31,6 +40,9 @@
       <FormKreditParameter @submit="handleAddSubmit" />
     </n-card>
   </n-modal>
+  <n-modal v-model:show="modalImport" :style="{ width: '50vw' }">
+    <ImportDataParameter />
+  </n-modal>
 </template>
 <script setup>
 import { NButton, useMessage } from "naive-ui";
@@ -38,7 +50,7 @@ import { h, onMounted, ref } from "vue";
 import SearchTable from "../../../../components/molecules/SearchTable.vue";
 import { useApi } from "../../../../helpers/axios";
 import FormKreditParameter from "./FormKreditParameter.vue";
-
+import ImportDataParameter from "./ImportDataParameter.vue";
 const columns = [
   {
     title: "Kategori",
@@ -48,6 +60,11 @@ const columns = [
   {
     title: "Tenor",
     key: "Tenor",
+    sorter: "default",
+  },
+  {
+    title: "Periode",
+    key: "Periode",
     sorter: "default",
   },
   {
@@ -83,12 +100,18 @@ const loadingPage = ref(false);
 const data = ref([]);
 const modalDetail = ref(false);
 const modalAdd = ref(false);
+const modalImport = ref(false);
+
 const pickedData = ref();
 const message = useMessage();
 const formatRibuan = (value) => {
   return new Intl.NumberFormat("id-ID").format(Number(value) || 0);
 };
-
+const flatten = (data) =>
+  data.map(({ Parameter = [], ...rest }) => ({
+    ...rest,
+    ...Object.fromEntries(Parameter.map(({ key, value }) => [key, value])),
+  }));
 const getData = async () => {
   loadingPage.value = true;
   let userToken = localStorage.getItem("token");
@@ -111,11 +134,15 @@ const handleDetail = (row) => {
 const handleAdd = () => {
   modalAdd.value = true;
 };
+
 const handleAddSubmit = () => {
-  console.log("diupdate");
   modalDetail.value = false;
   modalAdd.value = false;
   getData();
+};
+
+const handleImport = () => {
+  modalImport.value = true;
 };
 onMounted(() => {
   getData();
