@@ -10,13 +10,7 @@
         <n-button @click="handleImport" type="info">Import data</n-button>
       </template>
       <n-space vertical :size="12">
-        <SearchTable
-          :columns="columns"
-          :data="flatten(data)"
-          :export-excel="true"
-          :export-full-data="true"
-          export-filename="Data Kredit Paramter.csv"
-        >
+        <SearchTable :columns="columns" :data="data">
           <template #action-btn>
             <n-button type="primary" @click="handleAdd">
               Tambah Parameter
