@@ -6,9 +6,9 @@
       size="small"
       :segmented="true"
     >
-      <template #header-extra>
+      <!-- <template #header-extra>
         <n-button @click="handleImport" type="info">Import data</n-button>
-      </template>
+      </template> -->
       <n-space vertical :size="12">
         <SearchTable :columns="columns" :data="data">
           <template #action-btn>
