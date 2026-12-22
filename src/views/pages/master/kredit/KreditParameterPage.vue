@@ -41,7 +41,7 @@
     </n-card>
   </n-modal>
   <n-modal v-model:show="modalImport" :style="{ width: '50vw' }">
-    <ImportDataParameter />
+    <ImportDataParameter @imported="handleImported" />
   </n-modal>
 </template>
 <script setup>
@@ -143,6 +143,11 @@ const handleAddSubmit = () => {
 
 const handleImport = () => {
   modalImport.value = true;
+};
+
+const handleImported = () => {
+  modalImport.value = false;
+  getData();
 };
 onMounted(() => {
   getData();

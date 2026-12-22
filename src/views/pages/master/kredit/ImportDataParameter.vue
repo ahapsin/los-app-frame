@@ -80,6 +80,7 @@ import Papa from "papaparse"; // Import PapaParse
 import { ref } from "vue";
 import { useApi } from "../../../../helpers/axios";
 
+const emit = defineEmits();
 const csvData = ref([]);
 const csvHeaders = ref([]);
 const format = ref([]);
@@ -135,6 +136,7 @@ const importData = async () => {
     message.success("update parameter selesai....");
     messageReactive.destroy();
     messageReactive = null;
+    emit("imported", true);
   }
 };
 </script>
