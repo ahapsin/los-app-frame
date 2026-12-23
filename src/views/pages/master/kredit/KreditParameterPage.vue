@@ -7,7 +7,10 @@
       :segmented="true"
     >
       <template #header-extra>
-        <n-button @click="handleImport" type="info">Import data</n-button>
+        <n-space>
+          <n-button @click="handleImport" type="info">Import data</n-button>
+          <n-button @click="handleSkema" secondary>Lihat Skema </n-button>
+        </n-space>
       </template>
       <n-space vertical :size="12">
         <SearchTable
@@ -43,6 +46,9 @@
   <n-modal v-model:show="modalImport" :style="{ width: '50vw' }">
     <ImportDataParameter @imported="handleImported" />
   </n-modal>
+  <n-modal v-model:show="modalSkema" :style="{ width: '50vw' }">
+    <PricelistLayout />
+  </n-modal>
 </template>
 <script setup>
 import { NButton, useMessage } from "naive-ui";
@@ -51,6 +57,7 @@ import SearchTable from "../../../../components/molecules/SearchTable.vue";
 import { useApi } from "../../../../helpers/axios";
 import FormKreditParameter from "./FormKreditParameter.vue";
 import ImportDataParameter from "./ImportDataParameter.vue";
+import PricelistLayout from "./PricelistLayout.vue";
 const columns = [
   {
     title: "Kategori",
@@ -80,6 +87,12 @@ const columns = [
     render: (row) => formatRibuan(row.MaxNominal),
   },
   {
+    title: "Angsuran",
+    key: "Angsuran",
+    sorter: "default",
+    render: (row) => formatRibuan(row.Angsuran),
+  },
+  {
     title: "Action",
     key: "action",
     align: "right",
@@ -101,6 +114,7 @@ const data = ref([]);
 const modalDetail = ref(false);
 const modalAdd = ref(false);
 const modalImport = ref(false);
+const modalSkema = ref(false);
 
 const pickedData = ref();
 const message = useMessage();
@@ -143,6 +157,10 @@ const handleAddSubmit = () => {
 
 const handleImport = () => {
   modalImport.value = true;
+};
+
+const handleSkema = () => {
+  modalSkema.value = true;
 };
 
 const handleImported = () => {
