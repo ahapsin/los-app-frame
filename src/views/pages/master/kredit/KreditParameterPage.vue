@@ -143,7 +143,9 @@ const getData = async () => {
 };
 const handleDetail = (row) => {
   modalDetail.value = true;
-  pickedData.value = data.value.find((item) => item.Id === row.Id);
+  console.log(row);
+  pickedData.value = data.value.find((item) => item.SchemeId === row.SchemeId);
+  console.log(pickedData.value);
 };
 const handleAdd = () => {
   modalAdd.value = true;
