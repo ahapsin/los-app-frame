@@ -18,7 +18,7 @@
           :data="flatten(data)"
           :export-excel="true"
           :export-full-data="true"
-          export-filename="Data Kredit Paramter.csv"
+          export-filename="Data Kredit Parameter.csv"
         >
           <template #action-btn>
             <n-button type="primary" @click="handleAdd">
@@ -36,6 +36,18 @@
     title="Detail data parameter"
     :segmented="true"
   >
+    <template #header-extra>
+      <n-popconfirm
+        negative-text="Tidak jadi !"
+        positive-text="Ya, Hapus"
+        @positive-click="handlePositiveClick"
+      >
+        <template #trigger>
+          <n-button type="error"> Hapus Parameter </n-button>
+        </template>
+        Apakah anda yakin akan menghapus parameter ini ?
+      </n-popconfirm>
+    </template>
     <FormKreditParameter @submit="handleAddSubmit" :data="pickedData" />
   </n-modal>
   <n-modal v-model:show="modalAdd">
@@ -87,12 +99,6 @@ const columns = [
     render: (row) => formatRibuan(row.MaxNominal),
   },
   {
-    title: "Angsuran",
-    key: "Angsuran",
-    sorter: "default",
-    render: (row) => formatRibuan(row.Angsuran),
-  },
-  {
     title: "Action",
     key: "action",
     align: "right",
@@ -141,11 +147,15 @@ const getData = async () => {
     data.value = response.data.data;
   }
 };
+
+const handlePositiveClick = () => {
+  modalDetail.value = false;
+  console.log(pickedData.value);
+  message.success("parameter dihapus");
+};
 const handleDetail = (row) => {
   modalDetail.value = true;
-  console.log(row);
   pickedData.value = data.value.find((item) => item.SchemeId === row.SchemeId);
-  console.log(pickedData.value);
 };
 const handleAdd = () => {
   modalAdd.value = true;
