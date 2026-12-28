@@ -137,33 +137,27 @@ const columns = [
   },
   {
     title: "POS",
-    key: "BranchName",
-    minWidth: 160,
+    key: "BranchName"
   },
   {
     title: "NO KONTRAK",
-    key: "NoKontrak",
-    minWidth: 160,
+    key: "NoKontrak"
   },
   {
     title: "NAMA CUSTOMER",
-    key: "NamaCustomer",
-    width: 160,
+    key: "NamaCustomer"
   },
   {
     title: "TIPE ANGSURAN",
-    key: "TipeAngsuran",
-    width: 160,
+    key: "TipeAngsuran"
   },
   {
     title: "KETERANGAN DANA",
-    key: "KetDana",
-    width: 160,
+    key: "KetDana"
   },
   {
     title: "JENIS",
     key: "Type",
-    width: 100,
     render(row) {
       return h(
         NTag,
@@ -180,7 +174,6 @@ const columns = [
   {
     title: "NOMINAL",
     key: "Value",
-    width: 160,
     align: "right",
     render(row) {
       return `${Number(row.Value).toLocaleString("US")}`;
