@@ -103,7 +103,7 @@
       :data="storeFee.list"
       :columns="columns"
       :exportExcel="true"
-      exportFilename="data_transaksi_saldo"
+      exportFilename="data_transaksi_saldo.xlsx"
     />
   </n-modal>
 </template>
