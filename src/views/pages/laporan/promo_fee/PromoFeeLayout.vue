@@ -33,14 +33,17 @@
       <n-empty description="Belum Ada Data" v-if="storeFee.list?.length === 0">
       </n-empty>
       <n-list bordered v-else>
-        <n-list-item v-for="(item, index) in storeFee.list" :key="index">
+        <n-list-item
+          v-for="(item, index) in storeFee.list.slice(0, 10)"
+          :key="index"
+        >
           <ListItem>
             <template #icon>
               <div
                 class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                 :class="
                   item.Type === 'IN'
-                    ? 'bg-green-50 text-green-600'
+                    ? 'bg-green-50 text-green-600 border border-green-500'
                     : 'bg-red-50 text-red-600'
                 "
               >
@@ -137,23 +140,23 @@ const columns = [
   },
   {
     title: "POS",
-    key: "BranchName"
+    key: "BranchName",
   },
   {
     title: "NO KONTRAK",
-    key: "NoKontrak"
+    key: "NoKontrak",
   },
   {
     title: "NAMA CUSTOMER",
-    key: "NamaCustomer"
+    key: "NamaCustomer",
   },
   {
     title: "TIPE ANGSURAN",
-    key: "TipeAngsuran"
+    key: "TipeAngsuran",
   },
   {
     title: "KETERANGAN DANA",
-    key: "KetDana"
+    key: "KetDana",
   },
   {
     title: "JENIS",
