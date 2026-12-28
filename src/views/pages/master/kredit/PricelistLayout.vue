@@ -1,6 +1,11 @@
 <template>
   <n-spin :show="isLoading">
     <n-card title="Skema Pricelist" segmented>
+      <template #header-extra>
+        <n-button secondary :disabled="!data.length" @click="exportExcel">
+          Export Excel
+        </n-button>
+      </template>
       <n-tabs type="card" v-model:value="tab">
         <n-tab-pane
           v-for="(item, index) in data"
@@ -52,6 +57,7 @@
   </n-spin>
 </template>
 <script setup>
+import * as XLSX from "xlsx";
 import { useApi } from "../../../../helpers/axios";
 const data = ref([]);
 const tab = ref("bulanan");
@@ -68,6 +74,40 @@ const getData = async () => {
     data.value = response.data;
     isLoading.value = false;
   }
+};
+const exportExcel = () => {
+  const workbook = XLSX.utils.book_new();
+
+  data.value.forEach((item) => {
+    if (!item.rows?.length) return;
+
+    const rows = item.rows.map((row) => {
+      return Object.fromEntries(
+        Object.entries(row).map(([key, value]) => [
+          key === "plafond" ? "Plafond" : `${key} Bulan`,
+          Number(value) || 0,
+        ]),
+      );
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(rows);
+
+    // Lebar kolom
+    worksheet["!cols"] = Object.keys(rows[0]).map((key) => ({
+      wch: Math.max(key.length + 5, 15),
+    }));
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      worksheet,
+      item.jenis_angsuran.substring(0, 31),
+    );
+  });
+
+  XLSX.writeFile(
+    workbook,
+    `Skema_Pricelist_${new Date().toISOString().slice(0, 10)}.xlsx`,
+  );
 };
 onMounted(() => {
   getData();
