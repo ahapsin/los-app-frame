@@ -82,12 +82,17 @@ const exportExcel = () => {
     if (!item.rows?.length) return;
 
     const rows = item.rows.map((row) => {
-      return Object.fromEntries(
-        Object.entries(row).map(([key, value]) => [
-          key === "plafond" ? "Plafond" : `${key} Bulan`,
-          Number(value) || 0,
-        ]),
-      );
+      const result = {
+        Plafond: Number(row.plafond) || 0,
+      };
+
+      Object.keys(row)
+        .filter((key) => key !== "plafond")
+        .forEach((key) => {
+          result[`${key} Bulan`] = Number(row[key]) || 0;
+        });
+
+      return result;
     });
 
     const worksheet = XLSX.utils.json_to_sheet(rows);
