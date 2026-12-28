@@ -130,23 +130,38 @@ const formatNumber = (value) =>
 
 const columns = [
   {
-    title: "Waktu",
+    title: "WAKTU",
     key: "CreatedAt",
     width: 170,
     sorter: "default",
   },
   {
-    title: "Keterangan",
-    key: "Descr",
-    minWidth: 200,
+    title: "POS",
+    key: "BranchName",
+    minWidth: 160,
   },
   {
-    title: "Nama",
-    key: "CreatedBy",
+    title: "NO KONTRAK",
+    key: "NoKontrak",
+    minWidth: 160,
+  },
+  {
+    title: "NAMA CUSTOMER",
+    key: "NamaCustomer",
     width: 160,
   },
   {
-    title: "Jenis",
+    title: "TIPE ANGSURAN",
+    key: "TipeAngsuran",
+    width: 160,
+  },
+  {
+    title: "KETERANGAN DANA",
+    key: "KetDana",
+    width: 160,
+  },
+  {
+    title: "JENIS",
     key: "Type",
     width: 100,
     render(row) {
@@ -163,7 +178,7 @@ const columns = [
     },
   },
   {
-    title: "Nominal",
+    title: "NOMINAL",
     key: "Value",
     width: 160,
     align: "right",
