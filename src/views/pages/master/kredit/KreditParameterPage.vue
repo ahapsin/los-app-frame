@@ -147,10 +147,26 @@ const getData = async () => {
     data.value = response.data.data;
   }
 };
+const deleteData = async (id) => {
+  loadingPage.value = true;
+  let userToken = localStorage.getItem("token");
+  const response = await useApi({
+    method: "delete",
+    api: `ms_product/${id}`,
+    token: userToken,
+  });
+  if (!response.ok) {
+    message.error("ERROR API TRANSACTION");
+  } else {
+    loadingPage.value = false;
+  }
+};
 
-const handlePositiveClick = () => {
+const handlePositiveClick = async () => {
+  await deleteData(pickedData.value.Id);
   modalDetail.value = false;
-  console.log(pickedData.value);
+  await getData();
+
   message.success("parameter dihapus");
 };
 const handleDetail = (row) => {
