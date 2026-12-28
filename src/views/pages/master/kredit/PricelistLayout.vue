@@ -2,7 +2,10 @@
   <n-spin :show="isLoading">
     <n-card title="Skema Pricelist" segmented>
       <template #header-extra>
-        <n-button secondary :disabled="!data.length" @click="exportExcel">
+        <n-button type="success" :disabled="!data.length" @click="exportExcel">
+          <template #icon>
+            <v-icon name="bi-download"></v-icon>
+          </template>
           Export Excel
         </n-button>
       </template>
