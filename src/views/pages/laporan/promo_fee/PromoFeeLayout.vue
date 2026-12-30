@@ -169,7 +169,7 @@ const columns = [
     },
   },
   {
-    title: "SUPPORT DIVIS",
+    title: "SUPPORT DIVISI",
     key: "SupportDivisi",
      render(row) {
       return `${Number(row.Value).toLocaleString("US")}`;
