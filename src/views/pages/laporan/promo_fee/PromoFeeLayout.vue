@@ -51,17 +51,12 @@
                 class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                 :class="
                   item.Type === 'IN'
-                    ? 'bg-green-50 text-green-600 border border-green-500'
-                    : 'bg-red-50 text-red-600 border border-red-600'
+                    ? 'bg-green-50 text-green-600'
+                    : 'bg-red-50 text-red-600'
                 "
               >
-                <v-icon
-                  :name="
-                    item.Type === 'IN'
-                      ? 'bi-arrow-down-left'
-                      : 'bi-arrow-up-right'
-                  "
-                />
+                <ArrowUpRight v-if="item.Type === 'OUT'" class="w-6 h-6" />
+                <ArrowDownLeft v-else class="w-6 h-6" />
               </div>
             </template>
             <template #title> {{ item.Descr }}</template>
@@ -131,6 +126,7 @@
   </n-modal>
 </template>
 <script setup>
+import { ArrowDownLeft, ArrowUpRight } from "@vicons/tabler";
 import { NTag } from "naive-ui";
 import { onMounted } from "vue";
 import SearchTable from "../../../../components/molecules/SearchTable.vue";
@@ -208,6 +204,13 @@ const columns = [
     key: "Value",
     render(row) {
       return `${Number(row.Value).toLocaleString("US")}`;
+    },
+  },
+  {
+    title: "Saldo",
+    key: "Balance",
+    render(row) {
+      return `${Number(row.Balance).toLocaleString("US")}`;
     },
   },
 ];

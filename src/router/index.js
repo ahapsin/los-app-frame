@@ -518,6 +518,12 @@ const routes = [
           import("../views/pages/laporan/LapListingBebanTest.vue"),
       },
       {
+        path: "laporan_kas_cabang",
+        name: "laporan kas cabang",
+        component: () =>
+          import("../views/pages/laporan/kas_cabang/LaporanKasCabangLayout.vue"),
+      },
+      {
         path: "nasabah_lunas",
         name: "Nasabah Lunas",
         component: () => import("../views/pages/laporan/LapNasabahLunas.vue"),
