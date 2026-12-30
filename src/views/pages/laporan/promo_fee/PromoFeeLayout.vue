@@ -155,12 +155,30 @@ const columns = [
     key: "TipeAngsuran",
   },
   {
-    title: "KETERANGAN DANA",
-    key: "KetDana",
+    title: "PROMO FEE",
+    key: "PromoFee",
+     render(row) {
+      return `${Number(row.Value).toLocaleString("US")}`;
+    },
+  },
+  {
+    title: "DANA PROGRAM",
+    key: "DanaProgram",
+     render(row) {
+      return `${Number(row.Value).toLocaleString("US")}`;
+    },
+  },
+  {
+    title: "SUPPORT DIVIS",
+    key: "SupportDivisi",
+     render(row) {
+      return `${Number(row.Value).toLocaleString("US")}`;
+    },
   },
   {
     title: "JENIS",
     key: "Type",
+    align: "right",
     render(row) {
       return h(
         NTag,
@@ -173,15 +191,7 @@ const columns = [
         },
       );
     },
-  },
-  {
-    title: "NOMINAL",
-    key: "Value",
-    align: "right",
-    render(row) {
-      return `${Number(row.Value).toLocaleString("US")}`;
-    },
-  },
+  }
 ];
 
 const addPengeluaran = () => {
