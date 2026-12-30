@@ -4,9 +4,17 @@
       <div class="flex w-full justify-between items-center">
         <div class="flex flex-col w-full">
           <n-text>Total Saldo</n-text>
-          <n-text class="text-3xl font-bold font-mono"
-            >Rp. {{ balance?.Balance?.toLocaleString("US") }}</n-text
-          >
+          <div class="flex items-center gap-4">
+            <n-text class="text-3xl font-bold font-mono" v-if="storeFee.loading"
+              >-</n-text
+            >
+            <n-text class="text-3xl font-bold font-mono" v-else
+              >Rp. {{ balance?.Balance?.toLocaleString("US") }}</n-text
+            >
+            <n-button circle secondary @click="handleRefresh">
+              <v-icon name="bi-arrow-repeat" />
+            </n-button>
+          </div>
         </div>
         <div class="mt-4 flex w-full justify-end gap-2">
           <n-button size="large" secondary @click="addPenyesuaian">
@@ -44,7 +52,7 @@
                 :class="
                   item.Type === 'IN'
                     ? 'bg-green-50 text-green-600 border border-green-500'
-                    : 'bg-red-50 text-red-600'
+                    : 'bg-red-50 text-red-600 border border-red-600'
                 "
               >
                 <v-icon
@@ -103,11 +111,23 @@
     style="width: 60vw"
   >
     <SearchTable
-      :data="storeFee.list"
+      :data="filteredData"
       :columns="columns"
       :exportExcel="true"
       exportFilename="data_transaksi_saldo.xlsx"
-    />
+    >
+      <template #action-btn>
+        <n-date-picker
+          v-model:value="dateRange"
+          type="daterange"
+          clearable
+          format="dd-MM-yyyy"
+          value-format="timestamp"
+          placeholder="Pilih rentang tanggal"
+          style="width: 360px"
+        />
+      </template>
+    </SearchTable>
   </n-modal>
 </template>
 <script setup>
@@ -124,6 +144,26 @@ const modalPengeluaran = ref(false);
 const modalPenyesuaian = ref(false);
 const modalTransaksi = ref(false);
 
+const dateRange = ref(null);
+
+const filteredData = computed(() => {
+  if (!dateRange.value) return storeFee.list;
+
+  const [start, end] = dateRange.value;
+
+  return storeFee.list.filter((item) => {
+    const tanggal = new Date(item.CreatedAt).getTime();
+
+    const startDate = new Date(start);
+    startDate.setHours(0, 0, 0, 0);
+
+    const endDate = new Date(end);
+    endDate.setHours(23, 59, 59, 999);
+
+    return tanggal >= startDate.getTime() && tanggal <= endDate.getTime();
+  });
+});
+
 const formatNumber = (value) =>
   new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -133,52 +173,23 @@ const formatNumber = (value) =>
 
 const columns = [
   {
-    title: "WAKTU",
+    title: "Waktu",
     key: "CreatedAt",
     width: 170,
     sorter: "default",
   },
   {
-    title: "POS",
-    key: "BranchName",
+    title: "Dibuat Oleh",
+    key: "CreatedBy",
   },
   {
-    title: "NO KONTRAK",
-    key: "NoKontrak",
+    title: "Keterangan",
+    key: "Descr",
+    width: 500,
   },
   {
-    title: "NAMA CUSTOMER",
-    key: "NamaCustomer",
-  },
-  {
-    title: "TIPE ANGSURAN",
-    key: "TipeAngsuran",
-  },
-  {
-    title: "PROMO FEE",
-    key: "PromoFee",
-     render(row) {
-      return `${Number(row.Value).toLocaleString("US")}`;
-    },
-  },
-  {
-    title: "DANA PROGRAM",
-    key: "DanaProgram",
-     render(row) {
-      return `${Number(row.Value).toLocaleString("US")}`;
-    },
-  },
-  {
-    title: "SUPPORT DIVISI",
-    key: "SupportDivisi",
-     render(row) {
-      return `${Number(row.Value).toLocaleString("US")}`;
-    },
-  },
-  {
-    title: "JENIS",
+    title: "Jenis",
     key: "Type",
-    align: "right",
     render(row) {
       return h(
         NTag,
@@ -191,7 +202,14 @@ const columns = [
         },
       );
     },
-  }
+  },
+  {
+    title: "Nominal",
+    key: "Value",
+    render(row) {
+      return `${Number(row.Value).toLocaleString("US")}`;
+    },
+  },
 ];
 
 const addPengeluaran = () => {
@@ -222,6 +240,9 @@ const balance = computed(() => {
   return storeFee.saldo;
 });
 
+const handleRefresh = () => {
+  storeFee.getAll();
+};
 onMounted(() => {
   storeFee.getAll();
 });

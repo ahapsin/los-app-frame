@@ -88,6 +88,12 @@ const routes = [
         component: () => import("../views/pages/transaction/paymentPage.vue"),
       },
       {
+        path: "kas_cabang",
+        name: "kas cabang",
+        component: () =>
+          import("../views/pages/laporan/promo_fee/PromoFeeLayout.vue"),
+      },
+      {
         path: "pembayaran_remidial",
         name: "pembayaran remidial",
         component: () =>
@@ -571,12 +577,7 @@ const routes = [
         component: () =>
           import("../views/pages/laporan/ticket/TicketLayout.vue"),
       },
-      {
-        path: "promo_fee",
-        name: "promo fee",
-        component: () =>
-          import("../views/pages/laporan/promo_fee/PromoFeeLayout.vue"),
-      },
+
       {
         path: "ticket/:ticketid",
         name: "ticket_detail",
