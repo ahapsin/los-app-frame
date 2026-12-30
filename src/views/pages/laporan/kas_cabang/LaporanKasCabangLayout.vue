@@ -1,29 +1,25 @@
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex gap-2">
-      <n-card v-for="i in balance" :key="i">
-        <div class="flex w-full justify-between items-center">
-          <div class="flex flex-col w-full">
-            <n-text
-              >Saldo POS <b>{{ i.BranchName }}</b></n-text
-            >
-            <div class="flex items-center gap-4">
-              <n-text
-                class="text-3xl font-bold font-mono"
-                :class="i.Balance < 0 ? 'text-red-500' : 'text-green-600'"
-              >
-                Rp. {{ i.Balance.toLocaleString("id-ID") }}
-              </n-text>
-            </div>
-            <n-text class="text-xs font-bold font-mono" :depth="3">
-              {{ i.UpdatedAt }}
-            </n-text>
-          </div>
-        </div>
-      </n-card>
+      <n-data-table
+        :data="balance"
+        :columns="columnsSaldo"
+        :exportExcel="true"
+        :export-full-data="true"
+        exportFilename="laporan kas cabang.xlsx"
+      />
     </div>
 
     <n-card title="Transaksi Kas Cabang">
+      <template #header-extra>
+        <n-select
+          v-model:value="filterPos"
+          :options="posOptions"
+          clearable
+          placeholder="Semua POS"
+          style="width: 160px"
+        />
+      </template>
       <SearchTable
         :data="filteredData"
         :columns="columns"
@@ -47,7 +43,7 @@
 </template>
 
 <script setup>
-import { NTag, NText } from "naive-ui";
+import { NButton, NTag, NText } from "naive-ui";
 import { computed, h, onMounted, ref } from "vue";
 
 import SearchTable from "../../../../components/molecules/SearchTable.vue";
@@ -60,23 +56,40 @@ const dateRange = ref(null);
 const balance = computed(() => storeKasCabang.saldo);
 
 const filteredData = computed(() => {
-  if (!dateRange.value) return storeKasCabang.list;
-
-  const [start, end] = dateRange.value;
-
   return storeKasCabang.list.filter((item) => {
-    const tanggal = new Date(item.Waktu).getTime();
+    const matchPos = !filterPos.value || item.Pos === filterPos.value;
 
-    const startDate = new Date(start);
-    startDate.setHours(0, 0, 0, 0);
+    let matchDate = true;
 
-    const endDate = new Date(end);
-    endDate.setHours(23, 59, 59, 999);
+    if (dateRange.value) {
+      const [start, end] = dateRange.value;
 
-    return tanggal >= startDate.getTime() && tanggal <= endDate.getTime();
+      const tanggal = new Date(item.Waktu).getTime();
+
+      const startDate = new Date(start);
+      startDate.setHours(0, 0, 0, 0);
+
+      const endDate = new Date(end);
+      endDate.setHours(23, 59, 59, 999);
+
+      matchDate =
+        tanggal >= startDate.getTime() && tanggal <= endDate.getTime();
+    }
+
+    return matchPos && matchDate;
   });
 });
 
+const filterPos = ref(null);
+
+const posOptions = computed(() =>
+  [...new Set(storeKasCabang.list.map((item) => item.Pos).filter(Boolean))].map(
+    (pos) => ({
+      label: pos,
+      value: pos,
+    }),
+  ),
+);
 const formatRupiah = (value) =>
   new Intl.NumberFormat("id-ID", {
     maximumFractionDigits: 0,
@@ -146,6 +159,53 @@ const columns = [
           strong: true,
         },
         { default: () => formatRupiah(row.Saldo) },
+      ),
+  },
+];
+
+const columnsSaldo = [
+  {
+    title: "Cabang",
+    key: "BranchName",
+    width: 160,
+  },
+  {
+    title: "Terakhir Diperbarui",
+    key: "UpdatedAt",
+    width: 180,
+  },
+  {
+    title: "Saldo",
+    key: "Balance",
+    width: 180,
+    align: "right",
+    render: (row) =>
+      h(
+        NText,
+        {
+          type: row.Balance < 0 ? "error" : "success",
+          strong: true,
+        },
+        { default: () => formatRupiah(row.Balance) },
+      ),
+  },
+  {
+    title: "Aksi",
+    key: "action",
+    width: 100,
+    align: "right",
+    render: (row) =>
+      h(
+        NButton,
+        {
+          size: "small",
+          type: "primary",
+          secondary: true,
+          onClick: () => {
+            filterPos.value = row.BranchName;
+          },
+        },
+        { default: () => "Detail" },
       ),
   },
 ];
