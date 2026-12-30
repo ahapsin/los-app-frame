@@ -5,12 +5,18 @@
         <div class="flex flex-col w-full">
           <n-text>Total Saldo</n-text>
           <div class="flex items-center gap-4">
-            <n-text class="text-3xl font-bold font-mono" v-if="storeFee.loading"
-              >-</n-text
+            <n-text
+              class="text-3xl font-bold font-mono"
+              :class="balance?.Balance < 0 ? 'text-red-500' : 'text-green-500'"
             >
-            <n-text class="text-3xl font-bold font-mono" v-else
-              >Rp. {{ balance?.Balance?.toLocaleString("US") }}</n-text
-            >
+              Rp.
+              {{
+                storeFee.loading
+                  ? "-"
+                  : (balance?.Balance ?? 0).toLocaleString("id-ID")
+              }}
+            </n-text>
+
             <n-button circle secondary @click="handleRefresh">
               <v-icon name="bi-arrow-repeat" />
             </n-button>

@@ -4,10 +4,15 @@
       <n-card v-for="i in balance" :key="i">
         <div class="flex w-full justify-between items-center">
           <div class="flex flex-col w-full">
-            <n-text>Saldo POS {{ i.BranchName }}</n-text>
+            <n-text
+              >Saldo POS <b>{{ i.BranchName }}</b></n-text
+            >
             <div class="flex items-center gap-4">
-              <n-text class="text-3xl font-bold font-mono">
-                Rp. {{ i.Balance.toLocaleString("US") }}
+              <n-text
+                class="text-3xl font-bold font-mono"
+                :class="i.Balance < 0 ? 'text-red-500' : 'text-green-600'"
+              >
+                Rp. {{ i.Balance.toLocaleString("id-ID") }}
               </n-text>
             </div>
             <n-text class="text-xs font-bold font-mono" :depth="3">
@@ -18,12 +23,13 @@
       </n-card>
     </div>
 
-    <n-card title="Transaksi">
+    <n-card title="Transaksi Kas Cabang">
       <SearchTable
         :data="filteredData"
         :columns="columns"
         :exportExcel="true"
-        exportFilename="data_transaksi_saldo.xlsx"
+        :export-full-data="true"
+        exportFilename="laporan kas cabang.xlsx"
       >
         <template #action-btn>
           <n-date-picker
@@ -38,71 +44,16 @@
       </SearchTable>
     </n-card>
   </div>
-
-  <n-modal
-    v-model:show="modalPengeluaran"
-    preset="card"
-    title="Tambah Pengeluaran"
-    style="width: 60vw"
-  >
-    <FormPengeluaran
-      @submit="handleSubmitPengeluaran"
-      @cancel="handleCancelPengeluaran"
-    />
-  </n-modal>
-
-  <n-modal
-    v-model:show="modalPenyesuaian"
-    preset="card"
-    title="Penyesuaian"
-    style="width: 60vw"
-  >
-    <FormPenyesuaian
-      @submit="handleSubmitPengeluaran"
-      @cancel="handleCancelPengeluaran"
-    />
-  </n-modal>
-
-  <n-modal
-    v-model:show="modalTransaksi"
-    preset="card"
-    title="Semua Transaksi"
-    style="width: 60vw"
-  >
-    <SearchTable
-      :data="filteredData"
-      :columns="columns"
-      :exportExcel="true"
-      exportFilename="data_transaksi_cabang.xlsx"
-    >
-      <template #action-btn>
-        <n-date-picker
-          v-model:value="dateRange"
-          type="daterange"
-          clearable
-          format="dd-MM-yyyy"
-          placeholder="Pilih rentang tanggal"
-          style="width: 360px"
-        />
-      </template>
-    </SearchTable>
-  </n-modal>
 </template>
 
 <script setup>
-import { NTag } from "naive-ui";
+import { NTag, NText } from "naive-ui";
 import { computed, h, onMounted, ref } from "vue";
 
 import SearchTable from "../../../../components/molecules/SearchTable.vue";
 import { useKasCabang } from "../../../../stores/KasCabangStore";
-import FormPengeluaran from "./FormPengeluaran.vue";
-import FormPenyesuaian from "./FormPenyesuaian.vue";
 
 const storeKasCabang = useKasCabang();
-
-const modalPengeluaran = ref(false);
-const modalPenyesuaian = ref(false);
-const modalTransaksi = ref(false);
 
 const dateRange = ref(null);
 
@@ -145,43 +96,12 @@ const columns = [
     render: (row) => row.Pos || "-",
   },
   {
-    title: "No. Kontrak",
-    key: "NoKontrak",
-    width: 150,
-  },
-  {
-    title: "Nama Customer",
-    key: "NamaCustomer",
-    width: 160,
-  },
-  {
     title: "Deskripsi",
     key: "Deskripsi",
     minWidth: 250,
     ellipsis: {
       tooltip: true,
     },
-  },
-  {
-    title: "Promo Fee",
-    key: "PromoFee",
-    width: 130,
-    align: "right",
-    render: (row) => formatRupiah(row.PromoFee),
-  },
-  {
-    title: "Dana Program",
-    key: "DanaProgram",
-    width: 140,
-    align: "right",
-    render: (row) => formatRupiah(row.DanaProgram),
-  },
-  {
-    title: "Support Divisi",
-    key: "SupportDivisi",
-    width: 140,
-    align: "right",
-    render: (row) => formatRupiah(row.SupportDivisi),
   },
   {
     title: "Jenis",
@@ -203,21 +123,32 @@ const columns = [
     key: "Nominal",
     width: 140,
     align: "right",
-    render: (row) => formatRupiah(row.Nominal),
+    render: (row) =>
+      h(
+        NText,
+        {
+          type: row.Jenis === "OUT" ? "error" : "success",
+          strong: true,
+        },
+        { default: () => formatRupiah(row.Nominal) },
+      ),
   },
   {
     title: "Saldo",
     key: "Saldo",
     width: 140,
     align: "right",
-    render: (row) => formatRupiah(row.Saldo),
+    render: (row) =>
+      h(
+        NText,
+        {
+          type: row.Saldo < 0 ? "error" : "success",
+          strong: true,
+        },
+        { default: () => formatRupiah(row.Saldo) },
+      ),
   },
 ];
-
-const handleCancelPengeluaran = () => {
-  modalPengeluaran.value = false;
-  modalPenyesuaian.value = false;
-};
 
 onMounted(() => {
   storeKasCabang.getAll();
